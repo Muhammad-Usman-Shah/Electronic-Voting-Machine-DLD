@@ -8,12 +8,12 @@ The Logisim diagram shows the full circuit. XNOR gates compare the input bits wi
 
 ## Simulate the two components
 
-With Icarus Verilog installed, run these commands from the repository folder. The filenames have two `.v` extensions.
+With Icarus Verilog installed, run these commands from the repository folder.
 
 ```bash
-iverilog -s comparator_tst -o compare_sim comparator.v.v comparator_tb.v.v
+iverilog -s comparator_tst -o compare_sim comparator.v comparator_tb.v
 vvp compare_sim
-iverilog -s upcounter_testbench -o count_sim up_counter.v.v up_counter_tb.v.v
+iverilog -s upcounter_testbench -o count_sim up_counter.v up_counter_tb.v
 vvp count_sim
 ```
 
@@ -21,10 +21,10 @@ Open `comparator.vcd` and `up_counter.vcd` in a waveform viewer. The comparator 
 
 | Component | Testbench |
 |---|---|
-| [Four-bit comparator](comparator.v.v) | [Four input pairs](comparator_tb.v.v) |
-| [Up counter](up_counter.v.v) | [Clock and reset](up_counter_tb.v.v) |
+| [Four-bit comparator](comparator.v) | [Four input pairs](comparator_tb.v) |
+| [Up counter](up_counter.v) | [Clock and reset](up_counter_tb.v) |
 
-[Project report](EVM_Project_Report.pdf.pdf) · [Simulation results](EVM_Simulation_Results.pdf.pdf)
+[Project report](EVM_Project_Report.pdf) · [Simulation results](EVM_Simulation_Results.pdf)
 
 ## Circuit Design and Simulation
 ### Logisim Circuit
