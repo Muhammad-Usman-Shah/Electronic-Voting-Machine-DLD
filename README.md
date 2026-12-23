@@ -1,67 +1,32 @@
+# A two-candidate voting circuit
 
-# Electronic Voting Machine Using Digital Logic Design
+This Digital Logic Design project uses a four-bit input to enable voting. Each candidate has a four-bit counter. A comparator indicates which count is higher or whether the counts are equal.
 
-**Digital Logic Design Project**  
-Department of Electrical Engineering  
-Namal University, Mianwali, Pakistan
+![Voting circuit block diagram](block_diagram.png)
 
-## Project Overview
+The Logisim diagram shows the full circuit. XNOR gates compare the input bits with the stored bits, and an AND gate checks that all four match. Each counter can represent 0 through 15. The Verilog files cover the counters and comparator as separate exercises.
 
-This project implements a two-candidate electronic voting machine using digital logic circuits.
+## Simulate the two components
 
-The system includes password verification, two 4-bit vote counters, and a 4-bit comparator to determine the candidate with more votes.
+With Icarus Verilog installed, run these commands from the repository folder. The filenames have two `.v` extensions.
 
-The circuit was designed and simulated using Logisim. The counters and comparator were implemented in Verilog HDL and tested using testbenches. The project also included a hardware implementation.
+```bash
+iverilog -s comparator_tst -o compare_sim comparator.v.v comparator_tb.v.v
+vvp compare_sim
+iverilog -s upcounter_testbench -o count_sim up_counter.v.v up_counter_tb.v.v
+vvp count_sim
+```
 
-## System Block Diagram
+Open `comparator.vcd` and `up_counter.vcd` in a waveform viewer. The comparator test applies 12 and 12, 4 and 12, 15 and 12, then 0 and 0. Look for equal, less, greater and equal in that order. In the counter trace, check the reset signal over the first 20 time units before following the count.
 
-![Electronic Voting Machine Block Diagram](block_diagram.png)
+| Component | Testbench |
+|---|---|
+| [Four-bit comparator](comparator.v.v) | [Four input pairs](comparator_tb.v.v) |
+| [Up counter](up_counter.v.v) | [Clock and reset](up_counter_tb.v.v) |
 
-## Main Components
-
-### 1. Password Verification
-
-The security system uses eight input buttons. Four represent the stored password and four represent the entered password.
-
-XNOR and AND gates compare the two inputs. Voting is enabled only when the passwords match.
-
-### 2. Vote Counting
-
-Two 4-bit up counters count the votes for two candidates.
-
-The vote counts are displayed using 7-segment displays.
-
-### 3. Vote Comparison
-
-A 4-bit comparator compares the vote counts and determines which candidate has received more votes.
-
-## Tools and Technologies
-
-- Digital Logic Design
-- Logisim
-- Verilog HDL
-- Logic gates
-- 4-bit counters
-- 4-bit comparator
-- 7-segment displays
-
-## Verilog Source Code
-
-- [4-Bit Comparator](comparator.v.v)
-- [4-Bit Up Counter](up_counter.v.v)
-
-## Verilog Testbenches
-
-- [Comparator Testbench](comparator_tb.v.v)
-- [Up Counter Testbench](up_counter_tb.v.v)
-
-## Project Documentation
-
-- [Complete Project Report](EVM_Project_Report.pdf.pdf)
-- [Simulation Results](EVM_Simulation_Results.pdf.pdf)
+[Project report](EVM_Project_Report.pdf.pdf) · [Simulation results](EVM_Simulation_Results.pdf.pdf)
 
 ## Circuit Design and Simulation
-
 ### Logisim Circuit
 
 ![Logisim Circuit](logisim_circuit.png)
@@ -80,20 +45,8 @@ The circuit was also implemented and tested using physical hardware.
 
 ![Electronic Voting Machine Hardware](hardware_implementation.png)
 
-## Project Results
-
-The project demonstrates the following operations:
-
-- Password verification using XNOR and AND gates.
-- Vote counting for two candidates using 4-bit counters.
-- Vote display using 7-segment displays.
-- Comparison of vote counts using a 4-bit comparator.
-- Simulation of the counter and comparator in Verilog.
-- Hardware implementation of the electronic voting machine.
-
-Detailed results and simulation waveforms are available in the project documentation.
-
 ## Institution
+
 
 **Namal University, Mianwali, Pakistan**  
 Department of Electrical Engineering
